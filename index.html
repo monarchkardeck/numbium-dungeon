@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#090b0d" />
+  <meta name="description" content="Numbium Dungeon — exploração tática por turnos." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Numbium — Dungeon</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">NUMBIUM</div>
+        <div class="subtitle">DUNGEON // TURNOS</div>
+      </div>
+      <div class="top-actions">
+        <button id="newGameBtn" class="ui-btn">Nova partida</button>
+        <button id="helpBtn" class="ui-btn">Como jogar</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="game-panel">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" aria-label="Mapa tático de Numbium"></canvas>
+          <div id="turnBanner" class="turn-banner">SEU TURNO</div>
+          <div id="toast" class="toast"></div>
+        </div>
+      </section>
+
+<aside class="sidebar">
+  <section class="card objective-card">
+    <div class="eyebrow">OBJETIVO</div>
+    <h1 id="objectiveTitle">Explore a Dungeon</h1>
+    <p id="objectiveText">
+      Encontre os 4 Micélios aliados e desperte suas Vontades.
+    </p>
+  </section>
+
+        <section class="card status-card">
+          <div class="eyebrow">MAYA</div>
+          <div class="stat-grid">
+            <div><span>HP</span><strong id="hpLabel">100</strong></div>
+            <div><span>AÇÕES</span><strong id="apLabel">2</strong></div>
+            <div><span>TURNO</span><strong id="turnLabel">1</strong></div>
+            <div><span>ALERTA</span><strong id="alertLabel">0%</strong></div>
+          </div>
+        </section>
+
+        <section class="card wills-card">
+          <div class="eyebrow">VONTADES</div>
+          <div id="willsList" class="wills-list"></div>
+        </section>
+
+        <section class="card controls-card">
+          <div class="eyebrow">CONTROLES</div>
+          <div class="control-hint">PC: WASD / setas • F = atacar • Espaço = terminar turno • Q/E/R/T = Vontades</div>
+          <div class="action-row">
+            <button id="attackBtn" class="ui-btn danger-btn">Atacar [F]</button>
+            <button id="endTurnBtn" class="ui-btn primary">Terminar turno</button>
+          </div>
+          <div id="mobileControls" class="mobile-controls">
+            <button data-dir="up">▲</button>
+            <div class="mid-row">
+              <button data-dir="left">◀</button>
+              <button data-dir="wait">•</button>
+              <button data-dir="right">▶</button>
+            </div>
+            <button data-dir="down">▼</button>
+            <button data-dir="attack" class="attack-mobile">⚔</button>
+          </div>
+        </section>
+
+        <section class="card log-card">
+          <div class="eyebrow">REGISTRO</div>
+          <div id="log" class="log"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button id="closeModalBtn" class="modal-close">×</button>
+      <h2>Como jogar Numbium</h2>
+      <p>Maya pode gastar até <b>2 ações</b> por turno. Cada movimento custa uma ação. Quando você encerra o turno, os quatro Micélios hostis agem.</p>
+      <p>Reúna energia, encontre as quatro Vontades e use os poderes para sobreviver. Depois, alcance a <b>Centelha dos Titãs</b> no Núcleo. Ao pegá-la, a dungeon entra em alerta: volte até a <b>Saída</b>.</p>
+      <p><b>Ruína</b> destrói espaço e recursos. <b>Vigia</b> caça Maya. <b>Espinho</b> domina corredores. <b>Devorador</b> drena energia.</p>
+      <p>No teclado: <b>Q/E/R/T</b> usam as Vontades. <b>F</b> ataca um Micélio adjacente. Cada Vontade possui uma recarga própria.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

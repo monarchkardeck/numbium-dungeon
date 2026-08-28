@@ -1,0 +1,20 @@
+{
+  "name": "numbium-dungeon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Numbium Dungeon — turn-based tactical dungeon for PC and Android.",
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/cli": "^7.4.3"
+  }
+}
