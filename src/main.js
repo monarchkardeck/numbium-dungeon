@@ -2040,7 +2040,7 @@ function draw() {
   );
 
   // Zoom definido em 2.0.
-  const zoom = 0.3;
+  const zoom = 2.0;
 
   tileSize =
     TILE * zoom;
